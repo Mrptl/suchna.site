@@ -1,0 +1,1337 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Khushi Packaging | Premium Corrugated Box Manufacturing Company</title>
+    <meta name="description"
+        content="Khushi Packaging is a leading industry corrugated company and box manufacturing company providing high-quality corrugated box manufacturing services for all your packaging needs.">
+    <meta name="keywords"
+        content="industry, corrugated company, box manufacturing company, corrugated box manufacturing company, packaging, heavy duty boxes">
+    <meta property="og:title" content="Khushi Packaging | Premium Corrugated Box Manufacturing Company">
+    <meta property="og:description" content="Your trusted industry partner for corrugated box manufacturing.">
+    <meta property="og:type" content="website">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;500;700&family=Roboto:wght@300;400;700&display=swap"
+        rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <style>
+        :root {
+            --kraft: #cfa874;
+            --kraft-dark: #a67c52;
+            --industrial-dark: #1a1a1a;
+            --industrial-grey: #2d2d2d;
+            --text-light: #f4f4f4;
+            --highlight: #ff6b00;
+            /* Safety Orange for Industrial vibe */
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--industrial-dark);
+            color: var(--text-light);
+            font-family: 'Roboto', sans-serif;
+            overflow-x: hidden;
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-family: 'Oswald', sans-serif;
+            text-transform: uppercase;
+        }
+
+        /* --- CORRUGATED TEXTURE CLASS --- */
+        .corrugated-bg {
+            background-color: var(--kraft);
+            background-image: repeating-linear-gradient(90deg,
+                    transparent,
+                    transparent 4px,
+                    rgba(0, 0, 0, 0.05) 4px,
+                    rgba(0, 0, 0, 0.05) 8px);
+            color: var(--industrial-dark);
+        }
+
+        /* --- LOADING SCREEN --- */
+        #loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--industrial-dark);
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: transform 0.8s ease-in-out;
+        }
+
+        .cube-wrapper {
+            perspective: 800px;
+            width: 100px;
+            height: 100px;
+        }
+
+        .cube {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+            animation: spin 2s infinite linear;
+        }
+
+        .face {
+            position: absolute;
+            width: 100px;
+            height: 100px;
+            background: var(--kraft);
+            border: 2px solid var(--kraft-dark);
+            opacity: 0.9;
+            background-image: repeating-linear-gradient(0deg, transparent, transparent 5px, rgba(0, 0, 0, 0.1) 5px, rgba(0, 0, 0, 0.1) 10px);
+        }
+
+        .front {
+            transform: rotateY(0deg) translateZ(50px);
+        }
+
+        .back {
+            transform: rotateY(180deg) translateZ(50px);
+        }
+
+        .right {
+            transform: rotateY(90deg) translateZ(50px);
+        }
+
+        .left {
+            transform: rotateY(-90deg) translateZ(50px);
+        }
+
+        .top {
+            transform: rotateX(90deg) translateZ(50px);
+        }
+
+        .bottom {
+            transform: rotateX(-90deg) translateZ(50px);
+        }
+
+        @keyframes spin {
+            0% {
+                transform: rotateX(0deg) rotateY(0deg);
+            }
+
+            100% {
+                transform: rotateX(360deg) rotateY(360deg);
+            }
+        }
+
+        .loader-text {
+            margin-top: 30px;
+            font-family: 'Oswald', sans-serif;
+            letter-spacing: 2px;
+            animation: pulse 1s infinite alternate;
+        }
+
+        /* --- NAVIGATION --- */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+            background: rgba(26, 26, 26, 0.9);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--industrial-grey);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--kraft);
+            border: 2px solid var(--kraft);
+            padding: 5px 15px;
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+        }
+
+        .nav-links a {
+            color: var(--text-light);
+            text-decoration: none;
+            margin-left: 30px;
+            font-weight: 500;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--kraft);
+        }
+
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            z-index: 101;
+            padding: 10px;
+        }
+
+        .hamburger div {
+            width: 25px;
+            height: 3px;
+            background-color: var(--text-light);
+            margin: 5px 0;
+            transition: all 0.3s ease;
+        }
+
+        /* Toggle animation */
+        .toggle .line1 {
+            transform: rotate(-45deg) translate(-5px, 6px);
+            background-color: var(--kraft);
+        }
+
+        .toggle .line2 {
+            opacity: 0;
+        }
+
+        .toggle .line3 {
+            transform: rotate(45deg) translate(-5px, -6px);
+            background-color: var(--kraft);
+        }
+
+        /* --- HERO SECTION --- */
+        header {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            text-align: center;
+            z-index: 2;
+        }
+
+        .hero-title {
+            font-size: clamp(3rem, 10vw, 6rem);
+            line-height: 1;
+            margin-bottom: 20px;
+            text-shadow: 4px 4px 0px var(--kraft-dark);
+            transform: perspective(500px) rotateX(10deg);
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            color: var(--kraft);
+            margin-bottom: 40px;
+            letter-spacing: 2px;
+        }
+
+        .btn {
+            padding: 15px 40px;
+            background: var(--kraft);
+            color: var(--industrial-dark);
+            text-decoration: none;
+            font-weight: bold;
+            text-transform: uppercase;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+            clip-path: polygon(10% 0, 100% 0, 100% 70%, 90% 100%, 0 100%, 0 30%);
+        }
+
+        .btn:hover {
+            background: var(--highlight);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        /* --- 3D DECORATIVE ELEMENTS --- */
+        .floating-box {
+            position: absolute;
+            width: 150px;
+            height: 150px;
+            border: 2px solid rgba(207, 168, 116, 0.2);
+            z-index: 1;
+        }
+
+        /* --- SECTIONS --- */
+        section {
+            padding: 100px 10%;
+        }
+
+        .section-title {
+            font-size: 3rem;
+            margin-bottom: 60px;
+            border-left: 5px solid var(--highlight);
+            padding-left: 20px;
+        }
+
+        /* --- PRODUCT GRID --- */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .product-card {
+            background: var(--industrial-grey);
+            padding: 40px;
+            border: 1px solid #444;
+            transition: transform 0.3s, border-color 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: var(--kraft);
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--kraft);
+        }
+
+        .card-icon {
+            font-size: 2rem;
+            color: var(--kraft);
+            margin-bottom: 20px;
+        }
+
+        .ply-badge {
+            display: inline-block;
+            background: var(--highlight);
+            color: white;
+            padding: 2px 8px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        /* --- SPECS SECTION (Strip) --- */
+        .specs-section {
+            display: flex;
+            justify-content: space-around;
+            padding: 80px 5%;
+            text-align: center;
+        }
+
+        .spec-item h3 {
+            font-size: clamp(2rem, 5vw, 2.5rem);
+            color: var(--industrial-dark);
+        }
+
+        /* --- CONTACT --- */
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+        }
+
+        form input,
+        form textarea {
+            width: 100%;
+            padding: 15px;
+            background: transparent;
+            border: 1px solid #555;
+            color: white;
+            margin-bottom: 20px;
+            font-family: 'Roboto', sans-serif;
+        }
+
+        form input:focus,
+        form textarea:focus {
+            outline: none;
+            border-color: var(--kraft);
+        }
+
+        /* ═══════════════════════════════════════════════════════════════ */
+        /*                        SITE FOOTER                              */
+        /* ═══════════════════════════════════════════════════════════════ */
+        .site-footer {
+            background: linear-gradient(180deg, var(--industrial-dark) 0%, #0a0a0a 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Corrugated Divider at Top */
+        .footer-divider {
+            height: 8px;
+            background: var(--kraft);
+            background-image: repeating-linear-gradient(90deg,
+                    transparent,
+                    transparent 4px,
+                    rgba(0, 0, 0, 0.15) 4px,
+                    rgba(0, 0, 0, 0.15) 8px);
+            position: relative;
+        }
+
+        .footer-divider::after {
+            content: '';
+            position: absolute;
+            bottom: -20px;
+            left: 0;
+            right: 0;
+            height: 20px;
+            background: linear-gradient(180deg, rgba(207, 168, 116, 0.1) 0%, transparent 100%);
+        }
+
+        /* Main Footer Grid */
+        .footer-main {
+            padding: 80px 5% 60px;
+        }
+
+        .footer-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr 1.3fr;
+            gap: 50px;
+        }
+
+        .footer-column {
+            padding: 0 10px;
+        }
+
+        /* Column 1: About/Logo */
+        .footer-logo {
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--kraft);
+            border: 2px solid var(--kraft);
+            padding: 8px 20px;
+            display: inline-block;
+            letter-spacing: 2px;
+            margin-bottom: 15px;
+        }
+
+        .footer-tagline {
+            color: var(--highlight);
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-size: 0.75rem;
+            margin-bottom: 20px;
+        }
+
+        .footer-description {
+            color: #888;
+            font-size: 0.95rem;
+            line-height: 1.7;
+            margin-bottom: 25px;
+        }
+
+        /* Social Icons */
+        .footer-social {
+            display: flex;
+            gap: 12px;
+        }
+
+        .social-link {
+            width: 44px;
+            height: 44px;
+            border: 1px solid #444;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #999;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .social-link::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--kraft);
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+            z-index: 0;
+        }
+
+        .social-link:hover::before {
+            transform: translateY(0);
+        }
+
+        .social-link svg {
+            width: 20px;
+            height: 20px;
+            position: relative;
+            z-index: 1;
+            transition: color 0.3s ease;
+        }
+
+        .social-link:hover {
+            border-color: var(--kraft);
+            color: var(--industrial-dark);
+            transform: translateY(-3px);
+        }
+
+        /* Column Headings */
+        .footer-heading {
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.2rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--text-light);
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            position: relative;
+        }
+
+        .footer-heading::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 3px;
+            background: var(--highlight);
+        }
+
+        /* Footer Links */
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: #888;
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+        }
+
+        .footer-links a:hover {
+            color: var(--kraft);
+            padding-left: 8px;
+        }
+
+        .link-arrow {
+            color: var(--highlight);
+            margin-right: 10px;
+            font-size: 0.8rem;
+            transition: transform 0.3s ease;
+        }
+
+        .footer-links a:hover .link-arrow {
+            transform: translateX(4px);
+        }
+
+        /* Contact Items */
+        .footer-contact .contact-item {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .contact-icon {
+            width: 45px;
+            height: 45px;
+            background: rgba(207, 168, 116, 0.1);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .contact-icon svg {
+            width: 20px;
+            height: 20px;
+            color: var(--kraft);
+        }
+
+        .contact-text {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 3px;
+        }
+
+        .contact-text span,
+        .contact-text a {
+            color: #888;
+            font-size: 0.9rem;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .contact-text a:hover {
+            color: var(--kraft);
+        }
+
+        /* Newsletter Section */
+        .footer-newsletter {
+            background: rgba(207, 168, 116, 0.08);
+            border-top: 1px solid rgba(207, 168, 116, 0.2);
+            border-bottom: 1px solid rgba(207, 168, 116, 0.2);
+            padding: 40px 5%;
+        }
+
+        .newsletter-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 40px;
+        }
+
+        .newsletter-content h4 {
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--text-light);
+            margin-bottom: 8px;
+        }
+
+        .newsletter-content p {
+            color: #888;
+            font-size: 0.95rem;
+        }
+
+        .newsletter-form {
+            display: flex;
+            gap: 15px;
+            flex: 1;
+            max-width: 500px;
+        }
+
+        .newsletter-form input {
+            flex: 1;
+            padding: 15px 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid #444;
+            color: var(--text-light);
+            font-family: 'Roboto', sans-serif;
+            font-size: 0.95rem;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+        }
+
+        .newsletter-form input:focus {
+            outline: none;
+            border-color: var(--kraft);
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .newsletter-form input::placeholder {
+            color: #666;
+        }
+
+        .newsletter-btn {
+            padding: 15px 30px;
+            background: var(--kraft);
+            color: var(--industrial-dark);
+            border: none;
+            font-family: 'Oswald', sans-serif;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+
+        .newsletter-btn svg {
+            width: 18px;
+            height: 18px;
+            transition: transform 0.3s ease;
+        }
+
+        .newsletter-btn:hover {
+            background: var(--highlight);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(255, 107, 0, 0.3);
+        }
+
+        .newsletter-btn:hover svg {
+            transform: translateX(5px);
+        }
+
+        /* Bottom Bar */
+        .footer-bottom {
+            background: #000;
+            padding: 25px 5%;
+            border-top: 1px solid #222;
+        }
+
+        .footer-bottom-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .copyright {
+            color: #555;
+            font-size: 0.9rem;
+        }
+
+        .footer-bottom-links {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .footer-bottom-links a {
+            color: #666;
+            text-decoration: none;
+            font-size: 0.85rem;
+            transition: color 0.3s ease;
+        }
+
+        .footer-bottom-links a:hover {
+            color: var(--kraft);
+        }
+
+        .footer-bottom-links .separator {
+            color: #333;
+        }
+
+        .made-with {
+            color: #555;
+            font-size: 0.85rem;
+        }
+
+        .made-with .heart {
+            color: #e74c3c;
+            animation: heartbeat 1.5s ease infinite;
+        }
+
+        @keyframes heartbeat {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.2);
+            }
+        }
+
+        /* Footer Responsive */
+        @media (max-width: 1024px) {
+            .footer-container {
+                grid-template-columns: 1fr 1fr;
+                gap: 40px;
+            }
+
+            .footer-about {
+                grid-column: span 2;
+                text-align: center;
+            }
+
+            .footer-logo {
+                margin-bottom: 15px;
+            }
+
+            .footer-social {
+                justify-content: center;
+            }
+
+            .newsletter-container {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .newsletter-form {
+                width: 100%;
+                max-width: 100%;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .footer-main {
+                padding: 50px 5% 40px;
+            }
+
+            .footer-container {
+                grid-template-columns: 1fr;
+                gap: 35px;
+                text-align: center;
+            }
+
+            .footer-about {
+                grid-column: span 1;
+            }
+
+            .footer-heading::after {
+                left: 50%;
+                transform: translateX(-50%);
+            }
+
+            .footer-links a {
+                justify-content: center;
+            }
+
+            .footer-contact .contact-item {
+                justify-content: center;
+            }
+
+            .newsletter-form {
+                flex-direction: column;
+            }
+
+            .newsletter-btn {
+                justify-content: center;
+            }
+
+            .footer-bottom-container {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .footer-logo {
+                font-size: 1.4rem;
+                padding: 6px 16px;
+            }
+
+            .newsletter-content h4 {
+                font-size: 1.2rem;
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav {
+                padding: 15px 20px;
+            }
+
+            .logo {
+                font-size: 1.2rem;
+            }
+
+            .nav-links {
+                position: absolute;
+                right: 0px;
+                height: 100vh;
+                top: 0vh;
+                /* Align with top */
+                background-color: var(--industrial-dark);
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                /* Center items vertically */
+                width: 70%;
+                /* Slide out width */
+                transform: translateX(100%);
+                transition: transform 0.5s ease-in;
+                box-shadow: -2px 0 10px rgba(0, 0, 0, 0.5);
+                margin: 0;
+                /* Removing negative margin hack */
+                padding-top: 60px;
+                /* Space for logo/hamburger if needed */
+                border-left: 2px solid var(--kraft);
+            }
+
+            .nav-links a {
+                opacity: 0;
+                margin: 20px 0;
+                /* Vertical spacing */
+                font-size: 1.2rem;
+            }
+
+            .nav-active {
+                transform: translateX(0%);
+            }
+
+            @keyframes navLinkFade {
+                from {
+                    opacity: 0;
+                    transform: translateX(50px);
+                }
+
+                to {
+                    opacity: 1;
+                    transform: translateX(0px);
+                }
+            }
+
+            .hamburger {
+                display: block;
+            }
+
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+
+            section {
+                padding: 60px 5%;
+            }
+
+            .specs-section {
+                flex-direction: column;
+                gap: 30px;
+                padding: 40px 5%;
+            }
+        }
+    </style>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "ManufacturingBusiness",
+      "name": "Khushi Packaging",
+      "description": "Premium Corrugated Box Manufacturing Company",
+      "url": "https://khushipackaging.com",
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "telephone": "+91 98765 43210",
+        "contactType": "sales"
+      }
+    }
+    </script>
+</head>
+
+<body>
+
+    <div id="loader" aria-hidden="true">
+        <div class="cube-wrapper">
+            <div class="cube">
+                <div class="face front"></div>
+                <div class="face back"></div>
+                <div class="face right"></div>
+                <div class="face left"></div>
+                <div class="face top"></div>
+                <div class="face bottom"></div>
+            </div>
+        </div>
+        <div class="loader-text">MANUFACTURING ASSETS...</div>
+    </div>
+
+    <nav>
+        <div class="logo">KHUSHI PACKAGING</div>
+        <div class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#products">Products</a>
+            <a href="#services">Services</a>
+            <a href="#contact">Contact</a>
+        </div>
+        <div class="hamburger">
+            <div class="line1"></div>
+            <div class="line2"></div>
+            <div class="line3"></div>
+        </div>
+    </nav>
+
+    <header id="home">
+        <div class="floating-box" aria-hidden="true" style="top: 20%; left: 10%; transform: rotate(15deg);"></div>
+        <div class="floating-box" aria-hidden="true"
+            style="bottom: 10%; right: 10%; transform: rotate(-20deg); width: 80px; height: 80px;"></div>
+
+        <div class="hero-content">
+            <h1 class="hero-title">ENGINEERED<br>PROTECTION</h1>
+            <p class="hero-subtitle">Premier Corrugated Box Manufacturing Company | High-Grade Solutions</p>
+            <a href="#contact" class="btn">Get a Quote</a>
+        </div>
+    </header>
+
+    <section>
+        <div style="max-width: 800px; margin: 0 auto; text-align: center;">
+            <h2 style="color: var(--kraft); margin-bottom: 20px;">The Backbone of Logistics</h2>
+            <p style="font-size: 1.1rem; line-height: 1.6; color: #ccc;">
+                At <strong>Khushi Packaging</strong>, a leading industry corrugated company, we don't just make boxes;
+                we engineer safety for your products.
+                Using state-of-the-art machinery, we manufacture heavy-duty corrugated sheets, rolls, and boxes designed
+                to withstand the toughest supply chains.
+            </p>
+        </div>
+    </section>
+
+    <section id="products">
+        <h2 class="section-title">Our Inventory</h2>
+        <div class="product-grid">
+
+            <div class="product-card gs-reveal">
+                <div class="ply-badge">HEAVY DUTY</div>
+                <h3>Corrugated Boxes</h3>
+                <p style="margin-top: 10px; color: #aaa;">
+                    Customizable strength from <strong>3-Ply (Single Wall)</strong> up to <strong>11-Ply (Triple Heavy
+                        Duty)</strong>.
+                    Perfect for export and heavy machinery.
+                </p>
+            </div>
+
+            <div class="product-card gs-reveal">
+                <div class="ply-badge">FLEXIBLE</div>
+                <h3>Corrugated Rolls</h3>
+                <p style="margin-top: 10px; color: #aaa;">
+                    High-flute shock-absorbing rolls for wrapping uneven shapes and providing cushioning during transit.
+                </p>
+            </div>
+
+            <div class="product-card gs-reveal">
+                <div class="ply-badge">COMPONENTS</div>
+                <h3>Plates & Sheets</h3>
+                <p style="margin-top: 10px; color: #aaa;">
+                    Flat corrugated boards available in various burst strengths (BS) and grammages (GSM).
+                </p>
+            </div>
+
+            <div class="product-card gs-reveal">
+                <div class="ply-badge">CUSTOM</div>
+                <h3>Box Partitions</h3>
+                <p style="margin-top: 10px; color: #aaa;">
+                    Interlocking dividers to separate fragile items (bottles, electronics) within a master carton.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <div class="corrugated-bg specs-section">
+        <div class="spec-item">
+            <h3>100%</h3>
+            <p>Recyclable</p>
+        </div>
+        <div class="spec-item">
+            <h3>11-Ply</h3>
+            <p>Max Strength</p>
+        </div>
+        <div class="spec-item">
+            <h3>24/7</h3>
+            <p>Production</p>
+        </div>
+    </div>
+
+    <section id="services">
+        <h2 class="section-title">Finishing Services</h2>
+        <div class="product-grid">
+            <div class="product-card gs-reveal">
+                <h3 style="color: var(--highlight);">Printed Boxes</h3>
+                <p style="margin-top: 10px; color: #aaa;">
+                    High-quality offset and flexographic printing. Add your branding, handling instructions, and
+                    barcodes directly to the packaging.
+                </p>
+            </div>
+            <div class="product-card gs-reveal">
+                <h3>Non-Printed / Plain</h3>
+                <p style="margin-top: 10px; color: #aaa;">
+                    Cost-effective, standard brown kraft boxes focusing purely on structural integrity and protection.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <h2 class="section-title">Request a Quote</h2>
+        <div class="contact-container">
+            <div>
+                <h3 style="margin-bottom: 20px;">Khushi Packaging</h3>
+                <p style="margin-bottom: 20px; color: #aaa;">
+                    Let us know your dimensions (L x W x H), Ply requirement, and quantity. We will provide a
+                    competitive quote instantly.
+                </p>
+                <p style="color: var(--kraft);">Email: sales@khushipackaging.com</p>
+                <p style="color: var(--kraft);">Phone: +91 98765 43210</p>
+            </div>
+            <form>
+                <input type="text" placeholder="Company Name">
+                <input type="email" placeholder="Email Address">
+                <div style="display: flex; gap: 10px;">
+                    <input type="text" placeholder="Box Dimensions">
+                    <input type="text" placeholder="Ply (e.g. 5-Ply)">
+                </div>
+                <textarea rows="5" placeholder="Tell us about your requirement (Printing, Quantity, etc.)"></textarea>
+                <button class="btn" style="width: 100%;">Send Inquiry</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════════ -->
+    <!--                           FOOTER                                 -->
+    <!-- ═══════════════════════════════════════════════════════════════ -->
+    <footer class="site-footer">
+        <!-- Corrugated Divider -->
+        <div class="footer-divider"></div>
+
+        <!-- Main Footer Content -->
+        <div class="footer-main">
+            <div class="footer-container">
+
+                <!-- Column 1: Company Info -->
+                <div class="footer-column footer-about">
+                    <div class="footer-logo">KHUSHI PACKAGING</div>
+                    <p class="footer-tagline">Engineered for Strength</p>
+                    <p class="footer-description">
+                        Leading corrugated box manufacturing company delivering premium packaging solutions
+                        for industries across India. Quality that protects, service that delivers.
+                    </p>
+                    <div class="footer-social">
+                        <a href="#" class="social-link" aria-label="Facebook">
+                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+                            </svg>
+                        </a>
+                        <a href="#" class="social-link" aria-label="Instagram">
+                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                <rect x="2" y="2" width="20" height="20" rx="5" ry="5" fill="none" stroke="currentColor"
+                                    stroke-width="2" />
+                                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" fill="none"
+                                    stroke="currentColor" stroke-width="2" />
+                                <circle cx="17.5" cy="6.5" r="1.5" />
+                            </svg>
+                        </a>
+                        <a href="#" class="social-link" aria-label="LinkedIn">
+                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                <path
+                                    d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+                                <rect x="2" y="9" width="4" height="12" />
+                                <circle cx="4" cy="4" r="2" />
+                            </svg>
+                        </a>
+                        <a href="#" class="social-link" aria-label="WhatsApp">
+                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                <path
+                                    d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Column 2: Quick Links -->
+                <div class="footer-column">
+                    <h4 class="footer-heading">Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="#home"><span class="link-arrow">▸</span> Home</a></li>
+                        <li><a href="#products"><span class="link-arrow">▸</span> Our Products</a></li>
+                        <li><a href="#services"><span class="link-arrow">▸</span> Services</a></li>
+                        <li><a href="#contact"><span class="link-arrow">▸</span> Get a Quote</a></li>
+                        <li><a href="about.html"><span class="link-arrow">▸</span> About Us</a></li>
+                        <li><a href="careers.html"><span class="link-arrow">▸</span> Careers</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 3: Our Products -->
+                <div class="footer-column">
+                    <h4 class="footer-heading">Our Products</h4>
+                    <ul class="footer-links">
+                        <li><a href="#products"><span class="link-arrow">▸</span> Corrugated Boxes</a></li>
+                        <li><a href="#products"><span class="link-arrow">▸</span> Corrugated Rolls</a></li>
+                        <li><a href="#products"><span class="link-arrow">▸</span> Plates & Sheets</a></li>
+                        <li><a href="#products"><span class="link-arrow">▸</span> Box Partitions</a></li>
+                        <li><a href="#services"><span class="link-arrow">▸</span> Printed Boxes</a></li>
+                        <li><a href="#services"><span class="link-arrow">▸</span> Custom Solutions</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 4: Contact Info -->
+                <div class="footer-column footer-contact">
+                    <h4 class="footer-heading">Contact Us</h4>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                                <circle cx="12" cy="10" r="3" />
+                            </svg>
+                        </div>
+                        <div class="contact-text">
+                            <span>Industrial Area, Sector 5</span>
+                            <span>Gujarat, India - 396215</span>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path
+                                    d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                            </svg>
+                        </div>
+                        <div class="contact-text">
+                            <a href="tel:+919876543210">+91 98765 43210</a>
+                            <a href="tel:+919876543211">+91 98765 43211</a>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                                <polyline points="22,6 12,13 2,6" />
+                            </svg>
+                        </div>
+                        <div class="contact-text">
+                            <a href="mailto:sales@khushipackaging.com">sales@khushipackaging.com</a>
+                            <a href="mailto:info@khushipackaging.com">info@khushipackaging.com</a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Newsletter Section -->
+        <div class="footer-newsletter">
+            <div class="newsletter-container">
+                <div class="newsletter-content">
+                    <h4>Stay Updated</h4>
+                    <p>Subscribe for industry insights, new product launches & exclusive offers.</p>
+                </div>
+                <form class="newsletter-form" onsubmit="return false;">
+                    <input type="email" placeholder="Enter your email address" required>
+                    <button type="submit" class="newsletter-btn">
+                        Subscribe
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="5" y1="12" x2="19" y2="12" />
+                            <polyline points="12 5 19 12 12 19" />
+                        </svg>
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Bottom Bar -->
+        <div class="footer-bottom">
+            <div class="footer-bottom-container">
+                <p class="copyright">&copy; 2024 Khushi Packaging. All Rights Reserved.</p>
+                <div class="footer-bottom-links">
+                    <a href="#">Privacy Policy</a>
+                    <span class="separator">|</span>
+                    <a href="#">Terms of Service</a>
+                    <span class="separator">|</span>
+                    <a href="#">Sitemap</a>
+                </div>
+                <p class="made-with">Made with <span class="heart">♥</span> in India</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Register GSAP ScrollTrigger
+        gsap.registerPlugin(ScrollTrigger);
+
+        // 1. Loader Logic
+        window.addEventListener('load', () => {
+            const loader = document.getElementById('loader');
+            // Wait a moment so the user sees the cool 3D box spin
+            setTimeout(() => {
+                loader.style.transform = 'translateY(-100%)';
+            }, 2500);
+        });
+
+        // 2. Hero Animations
+        gsap.from(".hero-title", {
+            duration: 1.5,
+            y: 100,
+            opacity: 0,
+            delay: 2.8, // Wait for loader
+            ease: "power4.out"
+        });
+
+        gsap.from(".hero-subtitle", {
+            duration: 1.5,
+            opacity: 0,
+            delay: 3,
+            ease: "power2.out"
+        });
+
+        // 3. Floating 3D Elements Animation
+        gsap.to(".floating-box", {
+            y: 20,
+            rotation: 10,
+            duration: 3,
+            repeat: -1,
+            yoyo: true,
+            ease: "sine.inOut"
+        });
+
+        // 4. Scroll Reveal for Product Cards
+        gsap.utils.toArray('.gs-reveal').forEach(card => {
+            gsap.from(card, {
+                scrollTrigger: {
+                    trigger: card,
+                    start: "top 85%",
+                    toggleActions: "play none none reverse"
+                },
+                y: 50,
+                opacity: 0,
+                duration: 0.8,
+                ease: "power2.out"
+            });
+        });
+
+        // 5. Mobile Navigation Logic
+        const navSlide = () => {
+            const burger = document.querySelector('.hamburger');
+            const nav = document.querySelector('.nav-links');
+            const navLinks = document.querySelectorAll('.nav-links a');
+
+            burger.addEventListener('click', () => {
+                // Toggle Nav
+                nav.classList.toggle('nav-active');
+
+                // Animate Links
+                navLinks.forEach((link, index) => {
+                    if (link.style.animation) {
+                        link.style.animation = '';
+                    } else {
+                        link.style.animation = `navLinkFade 0.5s ease forwards ${index / 7 + 0.3}s`;
+                    }
+                });
+
+                // Burger Animation
+                burger.classList.toggle('toggle');
+            });
+
+            // Close menu when a link is clicked
+            navLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    nav.classList.remove('nav-active');
+                    burger.classList.remove('toggle');
+                    navLinks.forEach(link => { link.style.animation = ''; });
+                });
+            });
+        }
+
+        navSlide();
+
+    </script>
+</body>
+
+</html>
