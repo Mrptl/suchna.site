@@ -1,5 +1,6 @@
 import { Metadata } from "next";
 import { Space_Grotesk, Manrope } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
 import TopNavBar from "@/components/TopNavBar";
 import Footer from "@/components/Footer";
 import PageWrapper from "@/components/PageWrapper";
@@ -73,6 +74,7 @@ export default function RootLayout({
             <Footer />
           </PageWrapper>
         </SmoothScroll>
+        <Analytics />
       </body>
     </html>
   );
